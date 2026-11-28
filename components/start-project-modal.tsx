@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useRef, useState } from "react"
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 
 interface StartProjectModalProps {
@@ -42,7 +42,6 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
 
   const panelRef = useRef<HTMLDivElement>(null)
   const timersRef = useRef<number[]>([])
-  const wasOpenRef = useRef(false)
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => clearTimeout(id))
@@ -58,83 +57,23 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
     if (defaultTopic) setTopic(defaultTopic)
   }, [defaultTopic])
 
-  // Two-stage bounding-box morph open/close choreographed from #floating-nav
+  // Step 1: Mount when `open` becomes true, or run close sequence when `open` becomes false
   useEffect(() => {
-    if (open && !wasOpenRef.current) {
-      wasOpenRef.current = true
+    if (open) {
       clearTimers()
       setClosing(false)
+      setOverlayVisible(false)
       setFrameVisible(false)
       setContentVisible(false)
-      setOverlayVisible(false)
       setMounted(true)
-
-      requestAnimationFrame(() => {
-        const panel = panelRef.current
-        if (!panel) return
-
-        // Clear any leftover inline positioning to measure natural target rect
-        panel.style.transition = "none"
-        panel.style.position = ""
-        panel.style.top = ""
-        panel.style.left = ""
-        panel.style.width = ""
-        panel.style.height = ""
-        panel.style.opacity = "0"
-
-        const targetRect = panel.getBoundingClientRect()
-        const headerRect = getHeaderRect()
-
-        // Snap panel to the floating navbar bounds
-        panel.style.position = "fixed"
-        panel.style.top = `${headerRect.top}px`
-        panel.style.left = `${headerRect.left}px`
-        panel.style.width = `${headerRect.width}px`
-        panel.style.height = `${headerRect.height}px`
-        panel.style.opacity = "1"
-        panel.getBoundingClientRect() // force reflow
-
-        // t = 0: fade in backdrop
-        requestAnimationFrame(() => setOverlayVisible(true))
-
-        // t = 120ms: Stage 1 — horizontal morph to right-aligned drawer width & left
-        schedule(() => {
-          panel.style.transition = `left 550ms ${EXPO_OUT}, width 550ms ${EXPO_OUT}`
-          panel.style.left = `${targetRect.left}px`
-          panel.style.width = `${targetRect.width}px`
-        }, 120)
-
-        // t = 520ms: Stage 2 — vertical expansion to full drawer height & top
-        schedule(() => {
-          panel.style.transition = `top 580ms ${EXPO_OUT}, height 580ms ${EXPO_OUT}`
-          panel.style.top = `${targetRect.top}px`
-          panel.style.height = `${targetRect.height}px`
-        }, 520)
-
-        // t = 880ms: Stage 3 — inner cream card fade + staggered content reveal
-        schedule(() => {
-          setFrameVisible(true)
-          setContentVisible(true)
-        }, 880)
-
-        // t = 1200ms: release inline coordinates so responsive CSS handles resize
-        schedule(() => {
-          panel.style.transition = "none"
-          panel.style.position = ""
-          panel.style.top = ""
-          panel.style.left = ""
-          panel.style.width = ""
-          panel.style.height = ""
-        }, 1200)
-      })
-    } else if (!open && wasOpenRef.current) {
-      wasOpenRef.current = false
+    } else if (mounted) {
       clearTimers()
       setClosing(true)
 
       const panel = panelRef.current
       if (!panel) {
         setMounted(false)
+        setClosing(false)
         return
       }
 
@@ -185,9 +124,77 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
         setClosing(false)
       }, 1220)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
-  useEffect(() => () => clearTimers(), [])
+  // Step 2: Once `mounted` is true and `open` is true, panelRef.current is guaranteed in the DOM.
+  // Run the two-stage bounding-box morph from #floating-nav before paint via useLayoutEffect.
+  useLayoutEffect(() => {
+    if (!mounted || !open) return
+    const panel = panelRef.current
+    if (!panel) return
+
+    clearTimers()
+
+    // Reset inline positioning to measure natural right-aligned target rect
+    panel.style.transition = "none"
+    panel.style.position = ""
+    panel.style.top = ""
+    panel.style.left = ""
+    panel.style.width = ""
+    panel.style.height = ""
+    panel.style.opacity = "0"
+
+    const targetRect = panel.getBoundingClientRect()
+    const headerRect = getHeaderRect()
+
+    // Snap panel to the floating navbar bounds
+    panel.style.position = "fixed"
+    panel.style.top = `${headerRect.top}px`
+    panel.style.left = `${headerRect.left}px`
+    panel.style.width = `${headerRect.width}px`
+    panel.style.height = `${headerRect.height}px`
+    panel.style.opacity = "1"
+    panel.getBoundingClientRect() // force reflow
+
+    // t = 0: fade in backdrop
+    const raf = requestAnimationFrame(() => setOverlayVisible(true))
+
+    // t = 120ms: Stage 1 — horizontal morph to right-aligned drawer width & left
+    schedule(() => {
+      panel.style.transition = `left 550ms ${EXPO_OUT}, width 550ms ${EXPO_OUT}`
+      panel.style.left = `${targetRect.left}px`
+      panel.style.width = `${targetRect.width}px`
+    }, 120)
+
+    // t = 500ms: Stage 2 — vertical expansion to full drawer height & top
+    schedule(() => {
+      panel.style.transition = `top 580ms ${EXPO_OUT}, height 580ms ${EXPO_OUT}`
+      panel.style.top = `${targetRect.top}px`
+      panel.style.height = `${targetRect.height}px`
+    }, 500)
+
+    // t = 840ms: Stage 3 — inner cream card fade + staggered content reveal
+    schedule(() => {
+      setFrameVisible(true)
+      setContentVisible(true)
+    }, 840)
+
+    // t = 1200ms: release inline coordinates so responsive CSS handles resize
+    schedule(() => {
+      panel.style.transition = "none"
+      panel.style.position = ""
+      panel.style.top = ""
+      panel.style.left = ""
+      panel.style.width = ""
+      panel.style.height = ""
+    }, 1200)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimers()
+    }
+  }, [mounted, open])
 
   // Scroll lock & Escape key
   useEffect(() => {
@@ -303,6 +310,8 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   {/* Topic Select */}
                   <div className="relative" style={stagger(2)}>
                     <select
+                      id="project-topic"
+                      name="topic"
                       required
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
@@ -326,6 +335,8 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   {/* First Name */}
                   <div style={stagger(3)}>
                     <input
+                      id="project-first-name"
+                      name="firstName"
                       type="text"
                       required
                       placeholder="First Name*"
@@ -338,6 +349,8 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   {/* Last Name */}
                   <div style={stagger(4)}>
                     <input
+                      id="project-last-name"
+                      name="lastName"
                       type="text"
                       required
                       placeholder="Last Name*"
@@ -350,6 +363,8 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   {/* E-mail */}
                   <div style={stagger(5)}>
                     <input
+                      id="project-email"
+                      name="email"
                       type="email"
                       required
                       placeholder="E-mail*"
@@ -362,6 +377,8 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   {/* Message */}
                   <div style={stagger(6)}>
                     <textarea
+                      id="project-message"
+                      name="message"
                       required
                       placeholder="Tell us about your project*"
                       value={message}
