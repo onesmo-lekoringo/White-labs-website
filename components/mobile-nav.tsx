@@ -1,26 +1,48 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const NAV_LINKS = [
   { label: "Approach",  href: "#platform" },
   { label: "Solutions", href: "#agents" },
   { label: "Process",   href: "#workflow" },
   { label: "Ecosystem", href: "#integrations" },
-  { label: "Plans",     href: "#pricing" },
+  { label: "Projects",  href: "#projects" },
 ]
 
-const NAV_STYLE = {
+const SCROLLED_NAV_STYLE = {
   backdropFilter: "blur(16px)",
   WebkitBackdropFilter: "blur(16px)",
-  background: "rgba(245,244,240,0.30)",
+  background: "rgba(245,244,240,0.55)",
   boxShadow: "0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06)",
+} as const
+
+const HERO_NAV_STYLE = {
+  backdropFilter: "none",
+  WebkitBackdropFilter: "none",
+  background: "transparent",
+  boxShadow: "none",
 } as const
 
 export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
   const [open, setOpen] = useState(false)
+  const [inHero, setInHero] = useState(true)
+
+  useEffect(() => {
+    const onScroll = () => {
+      setInHero(window.scrollY < window.innerHeight * 0.72)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [])
 
   const close = () => setOpen(false)
+  const blended = inHero && !open
 
   return (
     <div className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
@@ -29,8 +51,10 @@ export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
         {/* Main bar */}
         <nav
           id="floating-nav"
-          className="flex items-center justify-between px-5 py-3 rounded-2xl border border-black/[0.06]"
-          style={NAV_STYLE}
+          className={`flex items-center justify-between px-5 py-3 rounded-2xl border transition-all duration-500 ease-out ${
+            blended ? "border-transparent" : "border-black/[0.06]"
+          }`}
+          style={blended ? HERO_NAV_STYLE : SCROLLED_NAV_STYLE}
         >
           <span className="font-pixel text-xs tracking-[0.25em] text-black/70">WHITE LABS</span>
 
@@ -96,7 +120,7 @@ export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
         >
           <div
             className="rounded-2xl border border-black/[0.06] px-2 py-2 flex flex-col"
-            style={NAV_STYLE}
+            style={SCROLLED_NAV_STYLE}
           >
             {NAV_LINKS.map(l => (
               <a

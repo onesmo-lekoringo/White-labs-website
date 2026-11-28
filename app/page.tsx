@@ -531,73 +531,89 @@ export default function AgenticPage() {
       </section>
 
       {/* ── PRICING ───────────────────────────────────���────������─────────────── */}
-      <section id="pricing" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+      <section id="projects" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16 flex flex-col items-center">
             <PixelIcon type="pricing" size={40} />
-            <div className="mt-4"><Tag>ENGAGEMENTS</Tag></div>
+            <div className="mt-4"><Tag>SELECTED WORK</Tag></div>
             <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-              {"Flexible ways to\nbuild together."}
+              {"Software we've\nbuilt for real life."}
             </RevealText>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3" onMouseMove={handleMouse}>
             {[
               {
-                name: "Starter",
-                price: "MVP",
-                sub: "From idea to launch",
-                features: ["Discovery & UX design", "Core web application", "Cloud deployment", "30-day support"],
+                category: "FINTECH · 2026",
+                name: "FlowLedger",
+                sub: "Automated invoicing & cashflow",
+                highlights: [
+                  "Zero-touch invoice reconciliation",
+                  "Real-time bank & tax sync",
+                  "4.8× faster month-end close",
+                  "Web & iOS companion app",
+                ],
                 delay: 0,
               },
               {
-                name: "Growth",
-                price: "Dedicated",
-                sub: "For scaling teams",
-                features: ["Full-stack product team", "Web + mobile apps", "Custom integrations", "Automated testing & CI", "Priority SLA", "Ongoing iteration"],
+                category: "HEALTHCARE · 2026",
+                name: "CarePulse",
+                sub: "Patient scheduling & intake portal",
+                highlights: [
+                  "60-second mobile check-in",
+                  "Automated appointment reminders",
+                  "99.98% uptime across 40+ clinics",
+                  "HIPAA-ready audit trail",
+                  "Unified staff dashboard",
+                ],
                 highlight: true,
                 delay: 80,
               },
               {
-                name: "Enterprise",
-                price: "Custom",
-                sub: "For orgs at scale",
-                features: ["Dedicated engineering squad", "Legacy modernization", "Dedicated infrastructure", "SOC 2 / HIPAA readiness", "24/7 monitoring", "Custom contracts"],
+                category: "LOGISTICS · 2025",
+                name: "RouteGrid",
+                sub: "Live dispatch & fleet operations",
+                highlights: [
+                  "Live GPS & route optimization",
+                  "Instant driver mobile updates",
+                  "32% reduction in idle time",
+                  "Real-time delivery alerts",
+                ],
                 delay: 140,
               },
-            ].map((plan) => (
+            ].map((project) => (
               <BentoCard
-                key={plan.name}
-                className={`p-8 flex flex-col ${plan.highlight ? "border-black/20 bg-[#F0EEE8]" : ""}`}
-                delay={plan.delay}
+                key={project.name}
+                className={`p-8 flex flex-col ${project.highlight ? "border-black/20 bg-[#F0EEE8]" : ""}`}
+                delay={project.delay}
               >
                 <div className="mb-8">
-                  <div className="font-pixel text-[11px] tracking-widest text-black/40 mb-4">{plan.name}</div>
+                  <div className="font-pixel text-[11px] tracking-widest text-black/40 mb-4">{project.category}</div>
                   <div className="flex items-baseline gap-1 mb-1">
-                    <span className="text-4xl font-light">{plan.price}</span>
+                    <span className="text-4xl font-light">{project.name}</span>
                   </div>
-                  <p className="text-xs text-black/35 tracking-wide">{plan.sub}</p>
+                  <p className="text-xs text-black/35 tracking-wide">{project.sub}</p>
                 </div>
-                <ul className="space-y-3 flex-1 mb-8">
-                  {plan.features.map(f => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-black/55">
+                <ul className="space-y-3 flex-1">
+                  {project.highlights.map(h => (
+                    <li key={h} className="flex items-center gap-3 text-sm text-black/55">
                       <div className="w-1 h-1 rounded-full bg-black/25 shrink-0" />
-                      {f}
+                      {h}
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => setProjectModalOpen(true)}
-                  className={`w-full py-3 rounded-xl text-sm tracking-widest transition-all duration-200 cursor-pointer ${
-                  plan.highlight
-                    ? "bg-[#111] text-white hover:bg-[#333]"
-                    : "border border-black/10 text-black/60 hover:border-black/25 hover:text-black hover:bg-black/[0.04]"
-                }`}>
-                  {plan.name === "Enterprise" ? "CONTACT SALES" : "GET STARTED"}
-                </button>
               </BentoCard>
             ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setProjectModalOpen(true)}
+              className="px-10 py-3.5 rounded-xl bg-[#111] text-white hover:bg-[#333] text-sm tracking-widest transition-all duration-200 cursor-pointer"
+            >
+              START A PROJECT
+            </button>
           </div>
         </div>
       </section>
@@ -679,7 +695,7 @@ export default function AgenticPage() {
               { label: "Process",   href: "#workflow" },
               { label: "Ecosystem", href: "#integrations" },
               { label: "Live",      href: "#live" },
-              { label: "Plans",     href: "#pricing" },
+              { label: "Projects",  href: "#projects" },
             ].map(l => (
               <a key={l.label} href={l.href} className="text-xs text-black/35 hover:text-black/70 transition-colors tracking-widest">{l.label}</a>
             ))}
