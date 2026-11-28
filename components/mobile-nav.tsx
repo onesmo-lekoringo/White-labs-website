@@ -28,6 +28,7 @@ export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
 
         {/* Main bar */}
         <nav
+          id="floating-nav"
           className="flex items-center justify-between px-5 py-3 rounded-2xl border border-black/[0.06]"
           style={NAV_STYLE}
         >

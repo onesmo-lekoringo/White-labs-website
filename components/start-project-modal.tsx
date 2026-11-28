@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 
 interface StartProjectModalProps {
@@ -17,9 +17,22 @@ const TOPICS = [
   "General Inquiry",
 ]
 
+const EXPO_OUT = "cubic-bezier(0.19, 1, 0.22, 1)"
+
+function getHeaderRect(): DOMRect {
+  const nav = document.getElementById("floating-nav")
+  if (nav) return nav.getBoundingClientRect()
+  const w = Math.min(768, window.innerWidth - 32)
+  return new DOMRect((window.innerWidth - w) / 2, 16, w, 56)
+}
+
 export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartProjectModalProps) {
   const [mounted, setMounted] = useState(false)
-  const [visible, setVisible] = useState(false)
+  const [overlayVisible, setOverlayVisible] = useState(false)
+  const [frameVisible, setFrameVisible] = useState(false)
+  const [contentVisible, setContentVisible] = useState(false)
+  const [closing, setClosing] = useState(false)
+
   const [topic, setTopic] = useState(defaultTopic)
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
@@ -27,24 +40,154 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
   const [message, setMessage] = useState("")
   const [submitted, setSubmitted] = useState(false)
 
+  const panelRef = useRef<HTMLDivElement>(null)
+  const timersRef = useRef<number[]>([])
+  const wasOpenRef = useRef(false)
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => clearTimeout(id))
+    timersRef.current = []
+  }
+
+  const schedule = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms)
+    timersRef.current.push(id)
+  }
+
   useEffect(() => {
     if (defaultTopic) setTopic(defaultTopic)
   }, [defaultTopic])
 
-  // Handle mount/unmount animation lifecycle
+  // Two-stage bounding-box morph open/close choreographed from #floating-nav
   useEffect(() => {
-    if (open) {
+    if (open && !wasOpenRef.current) {
+      wasOpenRef.current = true
+      clearTimers()
+      setClosing(false)
+      setFrameVisible(false)
+      setContentVisible(false)
+      setOverlayVisible(false)
       setMounted(true)
-      const raf = requestAnimationFrame(() => {
-        requestAnimationFrame(() => setVisible(true))
+
+      requestAnimationFrame(() => {
+        const panel = panelRef.current
+        if (!panel) return
+
+        // Clear any leftover inline positioning to measure natural target rect
+        panel.style.transition = "none"
+        panel.style.position = ""
+        panel.style.top = ""
+        panel.style.left = ""
+        panel.style.width = ""
+        panel.style.height = ""
+        panel.style.opacity = "0"
+
+        const targetRect = panel.getBoundingClientRect()
+        const headerRect = getHeaderRect()
+
+        // Snap panel to the floating navbar bounds
+        panel.style.position = "fixed"
+        panel.style.top = `${headerRect.top}px`
+        panel.style.left = `${headerRect.left}px`
+        panel.style.width = `${headerRect.width}px`
+        panel.style.height = `${headerRect.height}px`
+        panel.style.opacity = "1"
+        panel.getBoundingClientRect() // force reflow
+
+        // t = 0: fade in backdrop
+        requestAnimationFrame(() => setOverlayVisible(true))
+
+        // t = 120ms: Stage 1 — horizontal morph to right-aligned drawer width & left
+        schedule(() => {
+          panel.style.transition = `left 550ms ${EXPO_OUT}, width 550ms ${EXPO_OUT}`
+          panel.style.left = `${targetRect.left}px`
+          panel.style.width = `${targetRect.width}px`
+        }, 120)
+
+        // t = 520ms: Stage 2 — vertical expansion to full drawer height & top
+        schedule(() => {
+          panel.style.transition = `top 580ms ${EXPO_OUT}, height 580ms ${EXPO_OUT}`
+          panel.style.top = `${targetRect.top}px`
+          panel.style.height = `${targetRect.height}px`
+        }, 520)
+
+        // t = 880ms: Stage 3 — inner cream card fade + staggered content reveal
+        schedule(() => {
+          setFrameVisible(true)
+          setContentVisible(true)
+        }, 880)
+
+        // t = 1200ms: release inline coordinates so responsive CSS handles resize
+        schedule(() => {
+          panel.style.transition = "none"
+          panel.style.position = ""
+          panel.style.top = ""
+          panel.style.left = ""
+          panel.style.width = ""
+          panel.style.height = ""
+        }, 1200)
       })
-      return () => cancelAnimationFrame(raf)
-    } else {
-      setVisible(false)
-      const timer = setTimeout(() => setMounted(false), 380)
-      return () => clearTimeout(timer)
+    } else if (!open && wasOpenRef.current) {
+      wasOpenRef.current = false
+      clearTimers()
+      setClosing(true)
+
+      const panel = panelRef.current
+      if (!panel) {
+        setMounted(false)
+        return
+      }
+
+      const currentRect = panel.getBoundingClientRect()
+      const headerRect = getHeaderRect()
+
+      // Lock panel to its current rect
+      panel.style.transition = "none"
+      panel.style.position = "fixed"
+      panel.style.top = `${currentRect.top}px`
+      panel.style.left = `${currentRect.left}px`
+      panel.style.width = `${currentRect.width}px`
+      panel.style.height = `${currentRect.height}px`
+      panel.style.opacity = "1"
+      panel.getBoundingClientRect()
+
+      // t = 0: content staggers out upward
+      setContentVisible(false)
+
+      // t = 100ms: inner cream card fades out
+      schedule(() => {
+        setFrameVisible(false)
+      }, 100)
+
+      // t = 280ms: vertical collapse back to navbar height & top
+      schedule(() => {
+        panel.style.transition = `top 450ms ${EXPO_OUT}, height 450ms ${EXPO_OUT}`
+        panel.style.top = `${headerRect.top}px`
+        panel.style.height = `${headerRect.height}px`
+      }, 280)
+
+      // t = 680ms: horizontal collapse back to navbar left & width + backdrop fade out
+      schedule(() => {
+        panel.style.transition = `left 450ms ${EXPO_OUT}, width 450ms ${EXPO_OUT}, opacity 250ms ease-in 260ms`
+        panel.style.left = `${headerRect.left}px`
+        panel.style.width = `${headerRect.width}px`
+        setOverlayVisible(false)
+      }, 680)
+
+      // t = 940ms: fade out panel frame
+      schedule(() => {
+        panel.style.opacity = "0"
+      }, 940)
+
+      // t = 1220ms: unmount
+      schedule(() => {
+        setMounted(false)
+        setClosing(false)
+      }, 1220)
     }
   }, [open])
+
+  useEffect(() => () => clearTimers(), [])
 
   // Scroll lock & Escape key
   useEffect(() => {
@@ -84,11 +227,17 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
     onClose()
   }
 
-  const stagger = (delayMs: number): React.CSSProperties => ({
-    opacity: visible ? 1 : 0,
-    transform: visible ? "translateY(0)" : "translateY(14px)",
-    transition: `opacity 450ms cubic-bezier(0.16, 1, 0.3, 1) ${visible ? delayMs : 0}ms, transform 450ms cubic-bezier(0.16, 1, 0.3, 1) ${visible ? delayMs : 0}ms`,
-  })
+  const stagger = (openIndex: number): React.CSSProperties => {
+    const delay = contentVisible ? openIndex * 50 : openIndex * 25
+    const duration = contentVisible ? 520 : 280
+    const ease = contentVisible ? "cubic-bezier(0.25, 0.46, 0.45, 0.94)" : "cubic-bezier(0.55, 0.085, 0.68, 0.53)"
+    const hiddenY = closing ? -12 : 16
+    return {
+      opacity: contentVisible ? 1 : 0,
+      transform: contentVisible ? "translateY(0)" : `translateY(${hiddenY}px)`,
+      transition: `opacity ${duration}ms ${ease} ${delay}ms, transform ${duration}ms ${ease} ${delay}ms`,
+    }
+  }
 
   return (
     <div
@@ -97,27 +246,33 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
       aria-label="Start a project"
       className="fixed inset-0 z-[70] flex justify-end p-3 sm:p-5"
       style={{
-        backgroundColor: visible ? "rgba(0, 0, 0, 0.45)" : "rgba(0, 0, 0, 0)",
-        backdropFilter: visible ? "blur(4px)" : "blur(0px)",
-        WebkitBackdropFilter: visible ? "blur(4px)" : "blur(0px)",
-        transition: "background-color 380ms cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 380ms cubic-bezier(0.16, 1, 0.3, 1)",
+        backgroundColor: overlayVisible ? "rgba(0, 0, 0, 0.48)" : "rgba(0, 0, 0, 0)",
+        backdropFilter: overlayVisible ? "blur(4px)" : "blur(0px)",
+        WebkitBackdropFilter: overlayVisible ? "blur(4px)" : "blur(0px)",
+        transition: overlayVisible
+          ? "background-color 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94), backdrop-filter 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+          : "background-color 450ms cubic-bezier(0.55, 0.085, 0.68, 0.53), backdrop-filter 450ms cubic-bezier(0.55, 0.085, 0.68, 0.53)",
       }}
       onClick={onClose}
     >
-      {/* Floating outer frosted frame */}
+      {/* Floating outer frosted frame — morphs from #floating-nav */}
       <div
-        className="relative w-full max-w-[460px] h-full rounded-2xl p-1.5 bg-white/20 backdrop-blur-md border border-white/30 shadow-2xl"
-        style={{
-          opacity: visible ? 1 : 0,
-          transform: visible ? "translateX(0)" : "translateX(32px)",
-          transition: "opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1)",
-        }}
+        ref={panelRef}
+        className="relative w-full max-w-[460px] h-full rounded-2xl p-1.5 bg-white/20 backdrop-blur-md border border-white/30 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Inner warm cream card */}
-        <div className="w-full h-full bg-[#F5F4F0] text-[#111] rounded-xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+        <div
+          className="w-full h-full bg-[#F5F4F0] text-[#111] rounded-xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto"
+          style={{
+            opacity: frameVisible ? 1 : 0,
+            transition: frameVisible
+              ? "opacity 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+              : "opacity 280ms cubic-bezier(0.55, 0.085, 0.68, 0.53)",
+          }}
+        >
           {/* Header row */}
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-8" style={stagger(0)}>
             <span className="font-pixel text-xs tracking-[0.25em] text-black/75">WHITE LABS</span>
             <button
               type="button"
@@ -136,7 +291,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   className="text-5xl sm:text-[54px] font-light leading-[0.95] tracking-tight text-[#111] mb-7"
                   style={{
                     fontFamily: '"IBM Plex Sans", sans-serif',
-                    ...stagger(60),
+                    ...stagger(1),
                   }}
                 >
                   Let&apos;s build
@@ -146,7 +301,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-2.5">
                   {/* Topic Select */}
-                  <div className="relative" style={stagger(110)}>
+                  <div className="relative" style={stagger(2)}>
                     <select
                       required
                       value={topic}
@@ -169,7 +324,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   </div>
 
                   {/* First Name */}
-                  <div style={stagger(150)}>
+                  <div style={stagger(3)}>
                     <input
                       type="text"
                       required
@@ -181,7 +336,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   </div>
 
                   {/* Last Name */}
-                  <div style={stagger(190)}>
+                  <div style={stagger(4)}>
                     <input
                       type="text"
                       required
@@ -193,7 +348,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   </div>
 
                   {/* E-mail */}
-                  <div style={stagger(230)}>
+                  <div style={stagger(5)}>
                     <input
                       type="email"
                       required
@@ -205,7 +360,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   </div>
 
                   {/* Message */}
-                  <div style={stagger(270)}>
+                  <div style={stagger(6)}>
                     <textarea
                       required
                       placeholder="Tell us about your project*"
@@ -216,7 +371,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                   </div>
 
                   {/* Submit */}
-                  <div style={stagger(310)}>
+                  <div style={stagger(7)}>
                     <button
                       type="submit"
                       className="mt-1 w-full py-4 rounded-lg bg-[#111] text-white hover:bg-[#2a2a2a] text-xs font-medium tracking-widest uppercase transition-colors duration-200 cursor-pointer"
@@ -256,7 +411,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
           </div>
 
           {/* Subtle footer note */}
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-black/35">
+          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-black/35" style={stagger(8)}>
             <span>hello@whitelabs.ai</span>
             <span>Response within 24h</span>
           </div>
@@ -265,4 +420,3 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
     </div>
   )
 }
-
