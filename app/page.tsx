@@ -195,13 +195,12 @@ export default function AgenticPage() {
           <div className="grid grid-cols-12 grid-rows-auto gap-3" onMouseMove={handleMouse}>
             {/* Big left card — full width now that multi-agent is removed */}
             <BentoCard className="col-span-12 p-8 min-h-[200px] flex flex-col justify-between relative overflow-hidden" delay={0}>
-              {/* Arc background image — always fills container, objects pushed to bottom third */}
+              {/* Approach background image */}
               <img
-                src="/images/arc.png"
-                alt=""
-                aria-hidden="true"
+                src="/images/approach-design.jpg"
+                alt="Human-centered software design"
                 className="absolute inset-0 w-full h-full object-cover"
-                style={{ objectPosition: "center 70%" }}
+                style={{ objectPosition: "center center" }}
               />
               {/* Progressive blur layer — blurs from 45% downward */}
               <div className="absolute inset-0" style={{
@@ -290,10 +289,10 @@ export default function AgenticPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3" onMouseMove={handleMouse}>
             {[
-              { n: "01", title: "Discover", desc: "We listen to how your team works, spot bottlenecks, and define the simplest path forward.", delay: 0,   img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/define-5aafAmGBrxZpOqJ3XLHY3n3qzC2I5K.png" },
-              { n: "02", title: "Design",   desc: "Interactive prototypes and clean systems. Every screen is tested for clarity before code ships.", delay: 80,  img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/compose-5RT5VR4f1Y3GoFmovqTKLTG4UXp3g2.png" },
-              { n: "03", title: "Build",    desc: "Iterative engineering with automated testing, live previews, and transparent weekly milestones.", delay: 140, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/test-zm8guZwxJHtwWsJ7XO4B0CF7GzlNK8.png" },
-              { n: "04", title: "Launch",   desc: "Smooth deployment, monitoring, and ongoing care so your software stays fast and dependable.", delay: 200, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/deploy-an8fgHSLzniojkcmRyGGIFQUJF9T5J.png" },
+              { n: "01", title: "Discover", desc: "We listen to how your team works, spot bottlenecks, and define the simplest path forward.", delay: 0,   img: "/images/process-discover.jpg" },
+              { n: "02", title: "Design",   desc: "Interactive prototypes and clean systems. Every screen is tested for clarity before code ships.", delay: 80,  img: "/images/process-design.jpg" },
+              { n: "03", title: "Build",    desc: "Iterative engineering with automated testing, live previews, and transparent weekly milestones.", delay: 140, img: "/images/process-build.jpg" },
+              { n: "04", title: "Launch",   desc: "Smooth deployment, monitoring, and ongoing care so your software stays fast and dependable.", delay: 200, img: "/images/process-launch.jpg" },
             ].map((step) => (
               <BentoCard key={step.n} className="relative overflow-hidden flex flex-col min-h-[320px]" delay={step.delay}>
                 {/* Image at top — mask fades it out strongly before the bottom edge */}
@@ -345,8 +344,8 @@ export default function AgenticPage() {
             {/* Image */}
             <div className="relative w-full h-[280px] md:h-[480px] shrink-0">
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Org%20Arc%20-%20Upscaled-Sk90jShfu7nltLnhoQbaMJC1YaQKuU.png"
-                alt="Agent orchestration architecture"
+                src="/images/software-ecosystem.jpg"
+                alt="White Labs software architecture"
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
             </div>

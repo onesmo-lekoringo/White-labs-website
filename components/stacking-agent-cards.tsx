@@ -8,28 +8,28 @@ const AGENTS = [
     title: "Products people love to use",
     desc: "Fast, accessible web and mobile applications designed around clarity, speed, and everyday usability.",
     stats: [{ v: "120+", l: "apps shipped" }, { v: "99.9%", l: "crash-free" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/researcher-CvhqOuV6irGwBOnJoTGFlXdbyYBRjb.png",
+    img: "/images/software-web-mobile.jpg",
   },
   {
     label: "ENGINEERING",
     title: "Clean code & architecture",
     desc: "Maintainable TypeScript, React, and cloud backends built with automated tests, code reviews, and zero-downtime deploys.",
     stats: [{ v: "1.1M", l: "deploys" }, { v: "18ms", l: "avg latency" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/coder-9bItvCegU6TXUqbX3tUXGBAtvkBkXp.png",
+    img: "/images/software-engineering.jpg",
   },
   {
     label: "ANALYTICS",
     title: "Clarity from complex data",
     desc: "Dashboards, reporting pipelines, and real-time insights that turn raw numbers into clear decisions.",
     stats: [{ v: "880K", l: "reports" }, { v: "12x", l: "faster" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/analyst-Ysxnqg7Fpy2cfA56PiIttv1KximMhT.png",
+    img: "/images/software-analytics.jpg",
   },
   {
     label: "AUTOMATION",
     title: "Less busywork, more flow",
     desc: "Seamless integrations, webhooks, and background workflows that eliminate repetitive manual tasks.",
     stats: [{ v: "5.6M", l: "hours saved" }, { v: "99.9%", l: "uptime" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/executor-o1q6509qMLXMtpBIGo49vcgOu34sI1.png",
+    img: "/images/software-automation.jpg",
   },
 ]
 
