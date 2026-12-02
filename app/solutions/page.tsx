@@ -6,6 +6,7 @@ import { MobileNav } from "@/components/mobile-nav"
 import { PixelIcon } from "@/components/pixel-icon"
 import { RevealText } from "@/components/reveal-text"
 import { StartProjectModal } from "@/components/start-project-modal"
+import BackgroundPaths from "@/components/background-paths"
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
@@ -29,27 +30,41 @@ const SOLUTIONS: SolutionField[] = [
   {
     id: "business",
     category: "BUSINESS · ERP & CRM",
-    systems: "ERP / CRM / Finance",
+    systems: "ERP / CRM",
     title: "Enterprise & Business Operations",
-    desc: "Unify finance, HR, procurement, and customer pipelines in one fast system built around your exact workflows.",
+    desc: "Unify operations, HR, procurement, and customer relationships with custom ERP and CRM software built for your workflows.",
     deliverables: [
-      "Custom ERP & multi-branch inventory",
-      "Automated invoicing, payroll & tax sync",
-      "CRM pipelines & approval workflows",
-      "Real-time executive P&L dashboards",
+      "ERP (Enterprise Resource Planning)",
+      "CRM (Customer Relationship Management)",
+      "Multi-branch inventory & procurement",
+      "Approval workflows & role-based access",
     ],
     topic: "Custom Web or Mobile App",
   },
   {
-    id: "healthcare",
-    category: "HEALTHCARE · HMS",
-    systems: "HMS / EMR / Telehealth",
-    title: "Hospital & Clinic Management",
-    desc: "Eliminate paper charts and waiting-room bottlenecks with connected patient, lab, and pharmacy software.",
+    id: "finance",
+    category: "FINANCE · ACCOUNTING",
+    systems: "Accounting / Compliance",
+    title: "Financial Management",
+    desc: "Automate bookkeeping, invoicing, tax compliance, and real-time reporting across every department and entity.",
     deliverables: [
-      "Full Hospital Management System (HMS)",
-      "Patient intake, EMR & appointment queues",
-      "Lab results, pharmacy & ward tracking",
+      "General ledger, AP/AR & automated invoicing",
+      "Payroll, tax calculation & regulatory compliance",
+      "Bank reconciliation & multi-currency support",
+      "Real-time P&L and cashflow dashboards",
+    ],
+    topic: "Workflow & Process Automation",
+  },
+  {
+    id: "healthcare",
+    category: "HEALTHCARE · EHR / HIMS",
+    systems: "EHR / HIMS",
+    title: "Hospital & Clinic Management",
+    desc: "Eliminate paper charts and waiting-room bottlenecks with connected Electronic Health Records and Hospital Information Systems.",
+    deliverables: [
+      "EHR / HIMS (Hospital Information System)",
+      "Patient intake, scheduling & clinical queues",
+      "Lab results, pharmacy & ward management",
       "Insurance claims & billing automation",
     ],
     topic: "Custom Web or Mobile App",
@@ -61,12 +76,26 @@ const SOLUTIONS: SolutionField[] = [
     title: "Point of Sale & Commerce",
     desc: "Fast, offline-capable checkout that keeps in-store counters, warehouses, and online storefronts in sync.",
     deliverables: [
-      "Offline-ready POS for retail & dining",
+      "POS (Point of Sale) for retail & dining",
       "Barcode scanning & low-stock alerts",
       "Supplier reordering & branch transfers",
       "Customer loyalty & digital receipts",
     ],
     topic: "Custom Web or Mobile App",
+  },
+  {
+    id: "logistics",
+    category: "LOGISTICS · SCM",
+    systems: "SCM / Fleet Tracking",
+    title: "Supply Chain & Fleet Operations",
+    desc: "Coordinate suppliers, warehouses, drivers, and deliveries in real time with end-to-end Supply Chain Management.",
+    deliverables: [
+      "SCM (Supply Chain Management) & dispatch",
+      "Warehouse stock, procurement & route optimization",
+      "Driver mobile app with proof of delivery",
+      "Automated vendor & customer ETA alerts",
+    ],
+    topic: "Workflow & Process Automation",
   },
   {
     id: "agriculture",
@@ -95,20 +124,6 @@ const SOLUTIONS: SolutionField[] = [
       "Contactless check-in & guest concierge",
     ],
     topic: "Product Design & MVP",
-  },
-  {
-    id: "logistics",
-    category: "LOGISTICS · FLEET",
-    systems: "Dispatch / GPS Tracking",
-    title: "Logistics & Fleet Operations",
-    desc: "Coordinate drivers, routes, and deliveries in real time while cutting idle fuel and manual dispatch calls.",
-    deliverables: [
-      "Live GPS dispatch & route optimization",
-      "Driver mobile app with proof of delivery",
-      "Fuel, maintenance & compliance logs",
-      "Automated customer ETA notifications",
-    ],
-    topic: "Workflow & Process Automation",
   },
   {
     id: "education",
@@ -168,27 +183,11 @@ const SOLUTIONS: SolutionField[] = [
   },
 ]
 
-const SYSTEM_PILLS = [
-  "Websites",
-  "HMS",
-  "ERP",
-  "POS",
-  "CRM",
-  "PMS",
-  "LMS",
-  "Booking Engines",
-  "Supply Chain",
-  "Payroll & Billing",
-  "Field Mobile Apps",
-  "Client Portals",
-  "API Integrations",
-]
-
 const FILTERS = [
   { label: "All Fields", value: "all" },
-  { label: "Business & Retail", values: ["business", "retail", "websites"] },
+  { label: "Business & Finance", values: ["business", "finance", "retail", "websites"] },
   { label: "Health & Edu", values: ["healthcare", "education"] },
-  { label: "Agri & Logistics", values: ["agriculture", "logistics"] },
+  { label: "Agri & Supply Chain", values: ["agriculture", "logistics"] },
   { label: "Tourism & Property", values: ["tourism", "realestate"] },
 ] as const
 
@@ -232,18 +231,6 @@ export default function SolutionsPage() {
           <p className="mt-6 text-base text-black/45 leading-relaxed max-w-xl">
             From hospitals, farms, and retail counters to tourism, logistics, and enterprise operations — if a process slows people down, White Labs builds the software that simplifies it.
           </p>
-
-          {/* Systems we engineer strip */}
-          <div className="mt-10 flex flex-wrap gap-2 max-w-3xl">
-            {SYSTEM_PILLS.map((pill) => (
-              <span
-                key={pill}
-                className="px-3 py-1.5 rounded-lg border border-black/[0.07] bg-white/70 text-[11px] font-mono tracking-wide text-black/55"
-              >
-                {pill}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -319,68 +306,75 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* ── CTA ───────────────────────────────────────────────────────────── */}
-      <section className="py-28 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-light tracking-tight leading-[1.05] mb-6">
-            Don&apos;t see your field?<br />Let&apos;s build for it.
-          </h2>
-          <p className="text-sm text-black/45 leading-relaxed mb-10">
-            Whether it&apos;s an HMS, ERP, POS, or a completely custom platform — tell us what slows your team down and we&apos;ll engineer the solution.
-          </p>
-          <button
-            type="button"
-            onClick={() => openModalWithTopic("")}
-            className="px-10 py-3.5 rounded-xl bg-[#111] text-white hover:bg-[#333] text-sm tracking-widest transition-all duration-200 cursor-pointer"
-          >
-            START A PROJECT
-          </button>
-        </div>
-      </section>
-
-      {/* ── FOOTER ────────────────────────────────────────────────────────── */}
-      <footer className="py-10 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <Link href="/" className="font-pixel text-xs tracking-[0.25em] text-black/50 hover:text-black/80 transition-colors">
-            WHITE LABS
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            {[
-              { label: "Approach", href: "/#platform" },
-              { label: "Solutions", href: "/solutions" },
-              { label: "Process", href: "/#workflow" },
-              { label: "Ecosystem", href: "/#integrations" },
-              { label: "Live", href: "/#live" },
-              { label: "Projects", href: "/#projects" },
-            ].map((l) => (
-              <Link
-                key={l.label}
-                href={l.href}
-                className="text-xs text-black/35 hover:text-black/70 transition-colors tracking-widest"
-              >
-                {l.label}
-              </Link>
-            ))}
+      {/* ── CTA + FOOTER ──────────────────────────────────────────────────── */}
+      <BackgroundPaths
+        className="min-h-0 block border-t border-black/[0.06] bg-[#F5F4F0] text-[#111]"
+        count={36}
+        spread={0.95}
+        angle={-6}
+        speed={0.85}
+      >
+        <section className="relative z-10 py-28 px-6 md:px-12 lg:px-20">
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl font-light tracking-tight leading-[1.05] mb-6">
+              Don&apos;t see your field?<br />Let&apos;s build for it.
+            </h2>
+            <p className="text-sm text-black/45 leading-relaxed mb-10">
+              Whether it&apos;s an HMS, ERP, POS, or a completely custom platform — tell us what slows your team down and we&apos;ll engineer the solution.
+            </p>
+            <button
+              type="button"
+              onClick={() => openModalWithTopic("")}
+              className="px-10 py-3.5 rounded-xl bg-[#111] text-white hover:bg-[#333] text-sm tracking-widest transition-all duration-200 cursor-pointer"
+            >
+              START A PROJECT
+            </button>
           </div>
+        </section>
 
-          <div className="flex items-center gap-6">
-            {[
-              { label: "Privacy", href: "#" },
-              { label: "Terms", href: "#" },
-              { label: "Docs", href: "#" },
-              { label: "GitHub", href: "#" },
-            ].map((l) => (
-              <a key={l.label} href={l.href} className="text-xs text-black/25 hover:text-black/55 transition-colors tracking-widest">
-                {l.label}
-              </a>
-            ))}
+        <footer className="relative z-10 py-10 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <Link href="/" className="font-pixel text-xs tracking-[0.25em] text-black/50 hover:text-black/80 transition-colors">
+              WHITE LABS
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              {[
+                { label: "Approach", href: "/#platform" },
+                { label: "Solutions", href: "/solutions" },
+                { label: "Process", href: "/#workflow" },
+                { label: "Ecosystem", href: "/#integrations" },
+                { label: "Live", href: "/#live" },
+                { label: "Projects", href: "/#projects" },
+              ].map((l) => (
+                <Link
+                  key={l.label}
+                  href={l.href}
+                  className="text-xs text-black/35 hover:text-black/70 transition-colors tracking-widest"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-6">
+              {[
+                { label: "Privacy", href: "#" },
+                { label: "Terms", href: "#" },
+                { label: "Docs", href: "#" },
+                { label: "GitHub", href: "#" },
+              ].map((l) => (
+                <a key={l.label} href={l.href} className="text-xs text-black/25 hover:text-black/55 transition-colors tracking-widest">
+                  {l.label}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-black/[0.04]">
-          <span className="text-xs text-black/20">© 2026 White Labs. All rights reserved.</span>
-        </div>
-      </footer>
+          <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-black/[0.04]">
+            <span className="text-xs text-black/20">© 2026 White Labs. All rights reserved.</span>
+          </div>
+        </footer>
+      </BackgroundPaths>
     </div>
   )
 }

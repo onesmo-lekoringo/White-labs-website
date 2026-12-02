@@ -2,6 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
+import BackgroundPaths from "@/components/background-paths"
 
 interface StartProjectModalProps {
   open: boolean
@@ -270,7 +271,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
       >
         {/* Inner warm cream card */}
         <div
-          className="w-full h-full bg-[#F5F4F0] text-[#111] rounded-xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto"
+          className="w-full h-full rounded-xl overflow-hidden"
           style={{
             opacity: frameVisible ? 1 : 0,
             transition: frameVisible
@@ -278,8 +279,15 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
               : "opacity 280ms cubic-bezier(0.55, 0.085, 0.68, 0.53)",
           }}
         >
+          <BackgroundPaths
+            className="w-full h-full min-h-0 bg-[#F5F4F0] text-[#111] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto"
+            count={22}
+            spread={0.85}
+            angle={-10}
+            speed={0.65}
+          >
           {/* Header row */}
-          <div className="flex items-center justify-between mb-8" style={stagger(0)}>
+          <div className="relative z-10 w-full flex items-center justify-between mb-8" style={stagger(0)}>
             <span className="font-pixel text-xs tracking-[0.25em] text-black/75">WHITE LABS</span>
             <button
               type="button"
@@ -291,7 +299,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
           </div>
 
           {/* Main content */}
-          <div className="my-auto">
+          <div className="relative z-10 w-full my-auto">
             {!submitted ? (
               <>
                 <h2
@@ -342,7 +350,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                       placeholder="First Name*"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="w-full px-4 py-3 bg-transparent border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
+                      className="w-full px-4 py-3 bg-[#F5F4F0]/70 backdrop-blur-[2px] border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
                     />
                   </div>
 
@@ -356,7 +364,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                       placeholder="Last Name*"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="w-full px-4 py-3 bg-transparent border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
+                      className="w-full px-4 py-3 bg-[#F5F4F0]/70 backdrop-blur-[2px] border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
                     />
                   </div>
 
@@ -370,7 +378,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                       placeholder="E-mail*"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 bg-transparent border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
+                      className="w-full px-4 py-3 bg-[#F5F4F0]/70 backdrop-blur-[2px] border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
                     />
                   </div>
 
@@ -383,7 +391,7 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
                       placeholder="Tell us about your project*"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full min-h-[120px] resize-none px-4 py-3 bg-transparent border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
+                      className="w-full min-h-[120px] resize-none px-4 py-3 bg-[#F5F4F0]/70 backdrop-blur-[2px] border border-black/20 rounded-lg text-[13px] text-[#111] placeholder:text-black/40 focus:outline-none focus:border-black/60 transition-colors duration-200"
                     />
                   </div>
 
@@ -428,10 +436,11 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
           </div>
 
           {/* Subtle footer note */}
-          <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-black/35" style={stagger(8)}>
+          <div className="relative z-10 w-full pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-black/35" style={stagger(8)}>
             <span>hello@whitelabs.ai</span>
             <span>Response within 24h</span>
           </div>
+          </BackgroundPaths>
         </div>
       </div>
     </div>

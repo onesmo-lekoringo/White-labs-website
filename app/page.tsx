@@ -117,53 +117,53 @@ export default function AgenticPage() {
       <section className="relative h-screen overflow-hidden">
         <BackgroundPaths className="h-screen min-h-0 block bg-[#F5F4F0] text-[#111]">
           {/* Progressive blur + light gradient rising from bottom */}
-        <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "65%", background: "linear-gradient(to top, #F5F4F0 0%, #F5F4F0 18%, rgba(245,244,240,0.85) 35%, rgba(245,244,240,0.5) 55%, rgba(245,244,240,0.15) 75%, transparent 100%)" }} />
-        {/* Backdrop blur layers — progressively lighter toward top */}
-        <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "20%", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", maskImage: "linear-gradient(to top, black 0%, transparent 100%)", WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)" }} />
-        <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "38%", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", maskImage: "linear-gradient(to top, black 0%, transparent 100%)", WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)" }} />
-        <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "55%", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)", maskImage: "linear-gradient(to top, black 0%, transparent 100%)", WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)" }} />
+          <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "65%", background: "linear-gradient(to top, #F5F4F0 0%, #F5F4F0 18%, rgba(245,244,240,0.85) 35%, rgba(245,244,240,0.5) 55%, rgba(245,244,240,0.15) 75%, transparent 100%)" }} />
+          {/* Backdrop blur layers — progressively lighter toward top */}
+          <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "20%", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", maskImage: "linear-gradient(to top, black 0%, transparent 100%)", WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)" }} />
+          <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "38%", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", maskImage: "linear-gradient(to top, black 0%, transparent 100%)", WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)" }} />
+          <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "55%", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)", maskImage: "linear-gradient(to top, black 0%, transparent 100%)", WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)" }} />
 
-        {/* Spacer so hero content doesn't sit under the fixed nav */}
-        <div className="h-20" />
+          {/* Spacer so hero content doesn't sit under the fixed nav */}
+          <div className="h-20" />
 
-        {/* Title + metrics — anchored to bottom left */}
-        <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col px-6 md:px-12 pb-12 max-w-3xl">
-          {/* Title */}
-          <h1
-            className="text-6xl sm:text-7xl md:text-8xl font-light text-[#111] leading-[1.0] tracking-tight mb-10"
-            style={{
-              fontFamily: '"IBM Plex Sans", sans-serif',
-              opacity: heroReady ? 1 : 0,
-              filter: heroReady ? "blur(0px)" : "blur(24px)",
-              transform: heroReady ? "translateY(0px)" : "translateY(32px)",
-              transition: "opacity 1s cubic-bezier(0.16,1,0.3,1) 0ms, filter 1s cubic-bezier(0.16,1,0.3,1) 0ms, transform 1s cubic-bezier(0.16,1,0.3,1) 0ms",
-            }}
-          >
-            Software built<br />to make life<br />easier every<br />single day.
-          </h1>
+          {/* Title + metrics — anchored to bottom left */}
+          <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col px-6 md:px-12 pb-12 max-w-3xl">
+            {/* Title */}
+            <h1
+              className="text-6xl sm:text-7xl md:text-8xl font-light text-[#111] leading-[1.0] tracking-tight mb-10"
+              style={{
+                fontFamily: '"IBM Plex Sans", sans-serif',
+                opacity: heroReady ? 1 : 0,
+                filter: heroReady ? "blur(0px)" : "blur(24px)",
+                transform: heroReady ? "translateY(0px)" : "translateY(32px)",
+                transition: "opacity 1s cubic-bezier(0.16,1,0.3,1) 0ms, filter 1s cubic-bezier(0.16,1,0.3,1) 0ms, transform 1s cubic-bezier(0.16,1,0.3,1) 0ms",
+              }}
+            >
+              Software built<br />to make life<br />easier every<br />single day.
+            </h1>
 
-          {/* 3 metrics — staggered after title */}
-          <div className="flex gap-8 sm:gap-12">
-            {[
-              { value: "120+", label: "Products" },
-              { value: "99.9%", label: "Uptime" },
-              { value: "4.2M+", label: "Users" },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                style={{
-                  opacity: heroReady ? 1 : 0,
-                  filter: heroReady ? "blur(0px)" : "blur(16px)",
-                  transform: heroReady ? "translateY(0px)" : "translateY(20px)",
-                  transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${120 + i * 80}ms, filter 0.8s cubic-bezier(0.16,1,0.3,1) ${120 + i * 80}ms, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${120 + i * 80}ms`,
-                }}
-              >
-                <div className="text-3xl sm:text-4xl text-[#111] font-light tracking-tight" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.value}</div>
-                <div className="text-xs text-black/40 tracking-widest uppercase mt-1" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.label}</div>
-              </div>
-            ))}
+            {/* 3 metrics — staggered after title */}
+            <div className="flex gap-8 sm:gap-12">
+              {[
+                { value: "120+", label: "Products" },
+                { value: "99.9%", label: "Uptime" },
+                { value: "4.2M+", label: "Users" },
+              ].map((stat, i) => (
+                <div
+                  key={i}
+                  style={{
+                    opacity: heroReady ? 1 : 0,
+                    filter: heroReady ? "blur(0px)" : "blur(16px)",
+                    transform: heroReady ? "translateY(0px)" : "translateY(20px)",
+                    transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${120 + i * 80}ms, filter 0.8s cubic-bezier(0.16,1,0.3,1) ${120 + i * 80}ms, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${120 + i * 80}ms`,
+                  }}
+                >
+                  <div className="text-3xl sm:text-4xl text-[#111] font-light tracking-tight" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.value}</div>
+                  <div className="text-xs text-black/40 tracking-widest uppercase mt-1" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
         </BackgroundPaths>
       </section>
 
@@ -205,7 +205,7 @@ export default function AgenticPage() {
               {/* Content */}
               <div className="relative z-10">
                 <div className="w-10 h-10 rounded-xl border border-black/10 bg-white/60 flex items-center justify-center mb-6" style={{ backdropFilter: "blur(8px)" }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="m4.93 4.93 2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><path d="m4.93 4.93 2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" /></svg>
                 </div>
                 <h3 className="text-xl font-light mb-3">Human-Centered Design</h3>
                 <p className="text-sm text-black/45 leading-relaxed max-w-sm">
@@ -217,7 +217,7 @@ export default function AgenticPage() {
             {/* Bottom row */}
             <BentoCard className="col-span-12 md:col-span-4 p-8 min-h-[200px]" delay={120}>
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
               </div>
               <h3 className="text-lg font-light mb-2">Reliable Engineering</h3>
               <p className="text-sm text-black/45 leading-relaxed">Clean, maintainable architecture built to last. Fast load times and zero-downtime releases.</p>
@@ -225,7 +225,7 @@ export default function AgenticPage() {
 
             <BentoCard className="col-span-12 md:col-span-4 p-8 min-h-[200px]" delay={160}>
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 10h8M8 14h5" /></svg>
               </div>
               <h3 className="text-lg font-light mb-2">Seamless Workflows</h3>
               <p className="text-sm text-black/45 leading-relaxed">Automate repetitive busywork and connect your favorite tools so your team can focus.</p>
@@ -233,7 +233,7 @@ export default function AgenticPage() {
 
             <BentoCard className="col-span-12 md:col-span-4 p-8 min-h-[200px]" delay={200}>
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
               </div>
               <h3 className="text-lg font-light mb-2">Security &amp; Privacy</h3>
               <p className="text-sm text-black/45 leading-relaxed">End-to-end encryption, role-based access, and compliance baked into every layer.</p>
@@ -275,10 +275,10 @@ export default function AgenticPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3" onMouseMove={handleMouse}>
             {[
-              { n: "01", title: "Discover", desc: "We listen to how your team works, spot bottlenecks, and define the simplest path forward.", delay: 0,   img: "/images/process-discover.jpg" },
-              { n: "02", title: "Design",   desc: "Interactive prototypes and clean systems. Every screen is tested for clarity before code ships.", delay: 80,  img: "/images/process-design.jpg" },
-              { n: "03", title: "Build",    desc: "Iterative engineering with automated testing, live previews, and transparent weekly milestones.", delay: 140, img: "/images/process-build.jpg" },
-              { n: "04", title: "Launch",   desc: "Smooth deployment, monitoring, and ongoing care so your software stays fast and dependable.", delay: 200, img: "/images/process-launch.jpg" },
+              { n: "01", title: "Discover", desc: "We listen to how your team works, spot bottlenecks, and define the simplest path forward.", delay: 0, img: "/images/process-discover.jpg" },
+              { n: "02", title: "Design", desc: "Interactive prototypes and clean systems. Every screen is tested for clarity before code ships.", delay: 80, img: "/images/process-design.jpg" },
+              { n: "03", title: "Build", desc: "Iterative engineering with automated testing, live previews, and transparent weekly milestones.", delay: 140, img: "/images/process-build.jpg" },
+              { n: "04", title: "Launch", desc: "Smooth deployment, monitoring, and ongoing care so your software stays fast and dependable.", delay: 200, img: "/images/process-launch.jpg" },
             ].map((step) => (
               <BentoCard key={step.n} className="relative overflow-hidden flex flex-col min-h-[320px]" delay={step.delay}>
                 {/* Image at top — mask fades it out strongly before the bottom edge */}
@@ -603,105 +603,86 @@ export default function AgenticPage() {
         </div>
       </section>
 
-      {/* ── CTA ───────────────────────────────────────────────────────────── */}
-      <section className="relative py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] overflow-hidden">
-        {/* Glass panels image — anchored to bottom center */}
-        <img
-          src="/images/footer.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 w-full object-cover object-bottom pointer-events-none select-none"
-          style={{ opacity: 0.85 }}
-        />
-        {/* Progressive blur from bottom — blends into site bg */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            maskImage: "linear-gradient(to top, transparent 0%, black 55%)",
-            WebkitMaskImage: "linear-gradient(to top, transparent 0%, black 55%)",
-            backdropFilter: "blur(18px)",
-            WebkitBackdropFilter: "blur(18px)",
-          }}
-        />
-        {/* Colour fade from bottom to site bg #f5f4f0 */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: "linear-gradient(to top, rgb(245,244,240) 0%, rgba(245,244,240,0.92) 18%, rgba(245,244,240,0.55) 35%, transparent 55%)",
-          }}
-        />
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05] mb-6">
-            Let&apos;s build software<br />that makes life easier.
-          </h2>
-          <p className="text-sm text-black/45 leading-relaxed mb-10">
-            Tell us what slows your team down. We&apos;ll help you design and ship the solution.
-          </p>
-          {!submitted ? (
-            <form
-              onSubmit={e => { e.preventDefault(); if (email) setSubmitted(true) }}
-              className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto"
-            >
-              <input
-                type="email"
-                placeholder="your@email.com"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                required
-                className="flex-1 bg-white border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/25 focus:outline-none focus:border-black/25 transition-colors"
-              />
-              <button
-                type="submit"
-                className="px-8 py-3 bg-[#111] text-white text-sm rounded-xl hover:bg-[#333] transition-colors tracking-widest font-medium"
+      {/* ── CTA + FOOTER ──────────────────────────────────────────────────── */}
+      <BackgroundPaths
+        className="min-h-0 block border-t border-black/[0.06] bg-[#F5F4F0] text-[#111]"
+        count={36}
+        spread={0.95}
+        angle={-6}
+        speed={0.85}
+      >
+        <section className="relative z-10 py-32 px-6 md:px-12 lg:px-20">
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05] mb-6">
+              Let&apos;s build software<br />that makes life easier.
+            </h2>
+            <p className="text-sm text-black/45 leading-relaxed mb-10">
+              Tell us what slows your team down. We&apos;ll help you design and ship the solution.
+            </p>
+            {!submitted ? (
+              <form
+                onSubmit={e => { e.preventDefault(); if (email) setSubmitted(true) }}
+                className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto"
               >
-                JOIN
-              </button>
-            </form>
-          ) : (
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-emerald-600/20 bg-emerald-50 text-emerald-700 text-sm">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              {"You're on the list. We'll be in touch."}
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  required
+                  className="flex-1 bg-white/80 backdrop-blur-sm border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/25 focus:outline-none focus:border-black/25 transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="px-8 py-3 bg-[#111] text-white text-sm rounded-xl hover:bg-[#333] transition-colors tracking-widest font-medium cursor-pointer"
+                >
+                  JOIN
+                </button>
+              </form>
+            ) : (
+              <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-emerald-600/20 bg-emerald-50 text-emerald-700 text-sm">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                {"You're on the list. We'll be in touch."}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <footer className="relative z-10 py-10 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <span className="font-pixel text-xs tracking-[0.25em] text-black/50">WHITE LABS</span>
+
+            {/* Nav sections */}
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              {[
+                { label: "Approach", href: "#platform" },
+                { label: "Solutions", href: "/solutions" },
+                { label: "Process", href: "#workflow" },
+                { label: "Ecosystem", href: "#integrations" },
+                { label: "Live", href: "#live" },
+                { label: "Projects", href: "#projects" },
+              ].map(l => (
+                <a key={l.label} href={l.href} className="text-xs text-black/35 hover:text-black/70 transition-colors tracking-widest">{l.label}</a>
+              ))}
             </div>
-          )}
-        </div>
-      </section>
 
-
-      {/* ── FOOTER ────────────────────────────────────────────────────────── */}
-      <footer className="py-10 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <span className="font-pixel text-xs tracking-[0.25em] text-black/50">WHITE LABS</span>
-
-          {/* Nav sections */}
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            {[
-              { label: "Approach",  href: "#platform" },
-              { label: "Solutions", href: "/solutions" },
-              { label: "Process",   href: "#workflow" },
-              { label: "Ecosystem", href: "#integrations" },
-              { label: "Live",      href: "#live" },
-              { label: "Projects",  href: "#projects" },
-            ].map(l => (
-              <a key={l.label} href={l.href} className="text-xs text-black/35 hover:text-black/70 transition-colors tracking-widest">{l.label}</a>
-            ))}
+            {/* Legal links */}
+            <div className="flex items-center gap-6">
+              {[
+                { label: "Privacy", href: "#" },
+                { label: "Terms", href: "#" },
+                { label: "Docs", href: "#" },
+                { label: "GitHub", href: "#" },
+              ].map(l => (
+                <a key={l.label} href={l.href} className="text-xs text-black/25 hover:text-black/55 transition-colors tracking-widest">{l.label}</a>
+              ))}
+            </div>
           </div>
-
-          {/* Legal links */}
-          <div className="flex items-center gap-6">
-            {[
-              { label: "Privacy", href: "#" },
-              { label: "Terms",   href: "#" },
-              { label: "Docs",    href: "#" },
-              { label: "GitHub",  href: "#" },
-            ].map(l => (
-              <a key={l.label} href={l.href} className="text-xs text-black/25 hover:text-black/55 transition-colors tracking-widest">{l.label}</a>
-            ))}
+          <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-black/[0.04]">
+            <span className="text-xs text-black/20">© 2026 White Labs. All rights reserved.</span>
           </div>
-        </div>
-        <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-black/[0.04]">
-          <span className="text-xs text-black/20">© 2026 White Labs. All rights reserved.</span>
-        </div>
-      </footer>
+        </footer>
+      </BackgroundPaths>
     </div>
   )
 }
