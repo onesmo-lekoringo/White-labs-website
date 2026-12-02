@@ -10,6 +10,7 @@ import { StackingAgentCards } from "@/components/stacking-agent-cards"
 import { MobileNav } from "@/components/mobile-nav"
 import { DevExSection } from "@/components/devex-section"
 import { StartProjectModal } from "@/components/start-project-modal"
+import BackgroundPaths from "@/components/background-paths"
 
 // ─── Intersection Observer hook ──────────────────────────────────────────────
 function useInView(threshold = 0.15) {
@@ -114,24 +115,8 @@ export default function AgenticPage() {
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <section className="relative h-screen overflow-hidden">
-
-        {/* Video background — zooms in once intro is done */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover z-0"
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/agentic-hero-9yW3wnTNMfn2U6lsVhTTZSJFEvAoSj.mp4"
-          style={{
-            transform: videoReady ? "scale(1.05)" : "scale(0.85)",
-            transition: "transform 2s cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
-        />
-
-
-
-        {/* Progressive blur + light gradient rising from bottom */}
+        <BackgroundPaths className="h-screen min-h-0 block bg-[#F5F4F0] text-[#111]">
+          {/* Progressive blur + light gradient rising from bottom */}
         <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "65%", background: "linear-gradient(to top, #F5F4F0 0%, #F5F4F0 18%, rgba(245,244,240,0.85) 35%, rgba(245,244,240,0.5) 55%, rgba(245,244,240,0.15) 75%, transparent 100%)" }} />
         {/* Backdrop blur layers — progressively lighter toward top */}
         <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none" style={{ height: "20%", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", maskImage: "linear-gradient(to top, black 0%, transparent 100%)", WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)" }} />
@@ -179,6 +164,7 @@ export default function AgenticPage() {
             ))}
           </div>
         </div>
+        </BackgroundPaths>
       </section>
 
       {/* ── PLATFORM OVERVIEW (bento) ──────────────────────────────────────── */}
@@ -690,7 +676,7 @@ export default function AgenticPage() {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             {[
               { label: "Approach",  href: "#platform" },
-              { label: "Solutions", href: "#agents" },
+              { label: "Solutions", href: "/solutions" },
               { label: "Process",   href: "#workflow" },
               { label: "Ecosystem", href: "#integrations" },
               { label: "Live",      href: "#live" },

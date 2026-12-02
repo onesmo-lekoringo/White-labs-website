@@ -1,13 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 const NAV_LINKS = [
-  { label: "Approach",  href: "#platform" },
-  { label: "Solutions", href: "#agents" },
-  { label: "Process",   href: "#workflow" },
-  { label: "Ecosystem", href: "#integrations" },
-  { label: "Projects",  href: "#projects" },
+  { label: "Approach",  href: "/#platform" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Process",   href: "/#workflow" },
+  { label: "Ecosystem", href: "/#integrations" },
+  { label: "Projects",  href: "/#projects" },
 ]
 
 const SCROLLED_NAV_STYLE = {
@@ -27,6 +29,7 @@ const HERO_NAV_STYLE = {
 export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
   const [open, setOpen] = useState(false)
   const [inHero, setInHero] = useState(true)
+  const pathname = usePathname()
 
   useEffect(() => {
     const onScroll = () => {
@@ -62,34 +65,38 @@ export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
           style={blended ? HERO_NAV_STYLE : SCROLLED_NAV_STYLE}
         >
           {/* Brand wordmark — collapses on desktop when scrolled */}
-          <span
-            className={`font-pixel text-xs tracking-[0.25em] text-black/70 whitespace-nowrap overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.4,0,0,1)] ${
+          <Link
+            href="/"
+            className={`font-pixel text-xs tracking-[0.25em] text-black/70 hover:text-black whitespace-nowrap overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.4,0,0,1)] ${
               compact ? "md:max-w-0 md:opacity-0 md:mr-0" : "max-w-[140px] opacity-100"
             }`}
           >
             WHITE LABS
-          </span>
+          </Link>
 
           {/* Desktop links — collapses everything except Projects when scrolled */}
           <div className="hidden md:flex items-center" style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
             {NAV_LINKS.map((l, idx) => {
               const isProjects = l.label === "Projects"
+              const isActive = l.href === pathname
               const hideOnScroll = compact && !isProjects
               const isLast = idx === NAV_LINKS.length - 1
               return (
-                <a
+                <Link
                   key={l.label}
                   href={l.href}
                   tabIndex={hideOnScroll ? -1 : undefined}
                   aria-hidden={hideOnScroll || undefined}
-                  className={`text-[11px] text-black/60 hover:text-black whitespace-nowrap overflow-hidden origin-left transition-all duration-400 ease-[cubic-bezier(0.4,0,0,1)] tracking-wide ${
+                  className={`text-[11px] hover:text-black whitespace-nowrap overflow-hidden origin-left transition-all duration-400 ease-[cubic-bezier(0.4,0,0,1)] tracking-wide ${
+                    isActive ? "text-black font-medium" : "text-black/60"
+                  } ${
                     hideOnScroll
                       ? "max-w-0 opacity-0 scale-x-0 mr-0 pointer-events-none"
                       : `max-w-[120px] opacity-100 scale-x-100 ${isLast ? "mr-0" : "mr-7"}`
                   }`}
                 >
                   {l.label}
-                </a>
+                </Link>
               )
             })}
           </div>
@@ -146,7 +153,7 @@ export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
             style={SCROLLED_NAV_STYLE}
           >
             {NAV_LINKS.map(l => (
-              <a
+              <Link
                 key={l.label}
                 href={l.href}
                 onClick={close}
@@ -154,7 +161,7 @@ export function MobileNav({ onStartProject }: { onStartProject?: () => void }) {
                 style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-1 px-2 pb-1">
               <button
