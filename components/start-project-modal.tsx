@@ -282,9 +282,12 @@ export function StartProjectModal({ open, onClose, defaultTopic = "" }: StartPro
           <BackgroundPaths
             className="w-full h-full min-h-0 bg-[#F5F4F0] text-[#111] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto"
             count={22}
-            spread={0.85}
-            angle={-10}
+            spread={1.4}
+            angle={-65}
             speed={0.65}
+            interactive={false}
+            fullBleed
+            canvasOpacity={0.45}
           >
           {/* Header row */}
           <div className="relative z-10 w-full flex items-center justify-between mb-8" style={stagger(0)}>

@@ -340,9 +340,9 @@ export default function SolutionsPage() {
 
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               {[
-                { label: "Approach", href: "/#platform" },
+                { label: "Startups",  href: "/startups" },
                 { label: "Solutions", href: "/solutions" },
-                { label: "Process", href: "/#workflow" },
+                { label: "About Us", href: "/about" },
                 { label: "Ecosystem", href: "/#integrations" },
                 { label: "Live", href: "/#live" },
                 { label: "Projects", href: "/#projects" },

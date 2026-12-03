@@ -5,9 +5,9 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 const NAV_LINKS = [
-  { label: "Approach",  href: "/#platform" },
+  { label: "Startups",  href: "/startups" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Process",   href: "/#workflow" },
+  { label: "About Us",  href: "/about" },
   { label: "Ecosystem", href: "/#integrations" },
   { label: "Projects",  href: "/#projects" },
 ]

@@ -27,6 +27,10 @@ export interface BackgroundPathsProps {
   speed?: number;
   /** Part the lines around the cursor. */
   interactive?: boolean;
+  /** Extend lines edge-to-edge without top/bottom fade mask. */
+  fullBleed?: boolean;
+  /** Overall opacity multiplier for the canvas layer (0 to 1). */
+  canvasOpacity?: number;
 }
 
 const SAMPLES = 64;
@@ -182,6 +186,8 @@ export default function BackgroundPaths({
   angle = -8,
   speed = 1,
   interactive = true,
+  fullBleed = false,
+  canvasOpacity = 1,
 }: BackgroundPathsProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -341,10 +347,15 @@ export default function BackgroundPaths({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          maskImage:
-            "linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent), radial-gradient(ellipse 40% 32% at 50% 50%, rgb(0 0 0 / 0.3), #000)",
-          maskComposite: "intersect",
-          WebkitMaskComposite: "source-in",
+          opacity: canvasOpacity,
+          ...(fullBleed
+            ? {}
+            : {
+                maskImage:
+                  "linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent), radial-gradient(ellipse 40% 32% at 50% 50%, rgb(0 0 0 / 0.3), #000)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
+              }),
         }}
       >
         <canvas
